@@ -1,6 +1,6 @@
 import { Body, Controller, Post } from '@nestjs/common';
 import { SendMessageUseCase } from '../application/use-cases/send-message.use-case.js';
-import { ApiOperation, ApiBody, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiBody } from '@nestjs/swagger';
 @Controller('chat')
 export class ChatController {
 	constructor(private readonly sendMessageUseCase: SendMessageUseCase) {}
