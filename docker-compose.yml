@@ -1,0 +1,19 @@
+services:
+ world-fooball-soccer-ai:
+  build:
+   context: .
+   dockerfile: Dockerfile
+  ports:
+   - '3002:3002'
+  volumes:
+   - .:/app
+   - /app/node_modules
+  environment:
+   NODE_ENV: development
+   PORT: 3002
+   OLLAMA_BASE_URL: http://host.docker.internal:11434
+   OLLAMA_MODEL: qwen3:8b
+   WATCHPACK_POLLING: 'true'
+   TSC_WATCHFILE: UsePolling
+   TSC_WATCHDIRECTORY: RecursiveDirectoryUsingDynamicPriorityPolling
+  restart: unless-stopped
